@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ЛР 3 — Базовые растровые алгоритмы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="masthead">
+        <h1><span class="labno">ЛР 3</span>Базовые растровые алгоритмы</h1>
+        <nav class="tabs">
+            <button class="tab" data-mode="line">Отрезок</button>
+            <button class="tab" data-mode="circle">Окружность</button>
+            <button class="tab" data-mode="bench">Замер времени</button>
+        </nav>
+    </header>
+
+    <div class="layout" id="drawLayout">
+        <aside class="side">
+            <fieldset id="lineInputs">
+                <legend>Концы отрезка</legend>
+                <div class="coords">
+                    <label>x₁<input type="number" id="x1" value="0" step="1"></label>
+                    <label>y₁<input type="number" id="y1" value="0" step="1"></label>
+                    <label>x₂<input type="number" id="x2" value="8" step="1"></label>
+                    <label>y₂<input type="number" id="y2" value="3" step="1"></label>
+                </div>
+                <div class="algs" id="algList"></div>
+            </fieldset>
+
+            <fieldset id="circleInputs" class="hidden">
+                <legend>Окружность</legend>
+                <div class="coords">
+                    <label><span>x<sub>c</sub></span><input type="number" id="xc" value="0" step="1"></label>
+                    <label><span>y<sub>c</sub></span><input type="number" id="yc" value="0" step="1"></label>
+                    <label>R<input type="number" id="R" value="7" step="1" min="0"></label>
+                </div>
+                <div class="algs">
+                    <div class="alg"><span class="swatch" style="background:#59a14f"></span>Брезенхем (окружность)</div>
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <button class="primary" id="buildBtn">Построить</button>
+                <button id="clearBtn">Очистить</button>
+            </div>
+            <label class="check"><input type="checkbox" id="idealToggle" checked> идеальная фигура пунктиром</label>
+            <p class="hint" id="clickHint"></p>
+
+            <details class="explain" open>
+                <summary>Привязка координат к сетке</summary>
+                <p>Одна клетка — один пиксель растра. <b>Целая точка (x, y) — это центр клетки</b>,
+                    сама клетка занимает квадрат [x − ½, x + ½] × [y − ½, y + ½]. Линии сетки проходят
+                    по полуцелым координатам, оси и подписи — через центры клеток.</p>
+                <p>Алгоритм получает непрерывную фигуру (пунктир) и на каждом шаге закрашивает клетку,
+                    центр которой ближе всего к фигуре.</p>
+                <p>Ось Y направлена вверх. При масштабе от 18 px на клетку видны центры клеток.</p>
+                <p>При нескольких алгоритмах клетка делится на полосы, по одной на алгоритм:
+                    закрашенная целиком клетка выбрана всеми.</p>
+            </details>
+        </aside>
+
+        <main class="main">
+            <section class="sheet">
+                <div class="toolbar">
+                    <div class="btnGroup">
+                        <button id="zoomOut" title="Уменьшить">−</button>
+                        <button id="zoomIn" title="Увеличить">+</button>
+                    </div>
+                    <button id="fitBtn" title="Показать фигуру целиком">Вписать</button>
+                    <button id="originBtn" title="Начало координат в центр">В начало</button>
+                    <span class="scaleInfo" id="scaleInfo"></span>
+                    <span class="spacer"></span>
+                    <span class="cursorInfo" id="cursorInfo"></span>
+                </div>
+                <canvas id="canvas"></canvas>
+            </section>
+
+            <section class="sheet steps">
+                <div class="algTabs" id="algTabs"></div>
+                <ul class="info" id="algInfo"></ul>
+                <div class="player">
+                    <div class="btnGroup">
+                        <button id="firstBtn" title="В начало">⏮</button>
+                        <button id="prevBtn" title="Шаг назад">◀</button>
+                        <button id="nextBtn" title="Шаг вперёд">▶</button>
+                        <button id="lastBtn" title="В конец">⏭</button>
+                    </div>
+                    <button id="playBtn" class="primary" title="Проиграть">▶ Проиграть</button>
+                    <label class="speed">скорость <input type="range" id="speed" min="1" max="30" value="6"></label>
+                    <span class="stepInfo" id="stepInfo"></span>
+                </div>
+                <div class="tableWrap"><table id="stepsTable"></table></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="benchLayout hidden" id="benchLayout">
+        <section class="sheet">
+            <p class="lead">Замеряются версии алгоритмов без записи таблицы шагов. Для отрезков длины L берутся
+                8 отрезков, по одному в каждом октанте; для окружности — окружность радиуса R = L.
+                Каждое значение — среднее по многократным вызовам за ≥ 200 мс.</p>
+            <div class="row">
+                <button class="primary" id="benchBtn">Запустить замер</button>
+                <span class="hint" id="benchStatus"></span>
+            </div>
+            <div class="tableWrap bench"><table id="benchTable"></table></div>
+            <canvas id="benchChart"></canvas>
+        </section>
+    </div>
+
+    <footer class="foot">Компьютерная графика · 2026</footer>
+
+    <script src="js/algorithms.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/benchmark.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
