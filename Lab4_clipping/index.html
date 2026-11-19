@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ЛР 4 — Отсечение отрезков и многоугольников</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="masthead">
+        <h1><span class="labno">ЛР 4</span>Отсечение</h1>
+        <nav class="tabs">
+            <button class="tab" data-mode="seg">Отрезки</button>
+            <button class="tab" data-mode="poly">Многоугольник</button>
+            <button class="tab" data-mode="bench">Сравнение</button>
+        </nav>
+    </header>
+
+    <div class="layout" id="drawLayout">
+        <aside class="side">
+            <fieldset>
+                <legend>Окно</legend>
+                <div class="coords">
+                    <label>x<sub>min</sub><input type="number" id="xmin" step="any"></label>
+                    <label>y<sub>min</sub><input type="number" id="ymin" step="any"></label>
+                    <label>x<sub>max</sub><input type="number" id="xmax" step="any"></label>
+                    <label>y<sub>max</sub><input type="number" id="ymax" step="any"></label>
+                </div>
+            </fieldset>
+
+            <fieldset id="segBox">
+                <legend>Отрезки: x₁ y₁ x₂ y₂</legend>
+                <textarea id="segText" spellcheck="false" rows="9"></textarea>
+            </fieldset>
+
+            <fieldset id="polyBox" class="hidden">
+                <legend>Вершины: x y</legend>
+                <textarea id="polyText" spellcheck="false" rows="9"></textarea>
+            </fieldset>
+
+            <div class="row">
+                <button class="primary" id="buildBtn">Построить</button>
+                <button id="fileBtn">Из файла</button>
+                <button id="exampleBtn">Пример</button>
+                <button id="clearBtn">Очистить</button>
+                <input type="file" id="fileInput" accept=".txt,.dat,text/plain" hidden>
+            </div>
+            <label class="check"><input type="checkbox" id="snapToggle" checked> привязка к целым точкам</label>
+            <p class="hint" id="status"></p>
+        </aside>
+
+        <main class="main">
+            <section class="sheet">
+                <div class="toolbar">
+                    <div class="btnGroup">
+                        <button id="zoomOut" title="Уменьшить">−</button>
+                        <button id="zoomIn" title="Увеличить">+</button>
+                    </div>
+                    <button id="fitBtn" title="Показать всё">Вписать</button>
+                    <button id="originBtn" title="Начало координат в центр">В начало</button>
+                    <button id="drawBtn" class="toggle" title="Клики по холсту добавляют отрезки / вершины"></button>
+                    <span class="legend">
+                        <span><i class="sw" style="background:var(--win)"></i>окно</span>
+                        <span><i class="sw" style="background:var(--orig)"></i>исходные</span>
+                        <span><i class="sw" style="background:var(--vis)"></i>видимые</span>
+                    </span>
+                    <span class="spacer"></span>
+                    <span class="scaleInfo" id="scaleInfo"></span>
+                    <span class="cursorInfo" id="cursorInfo"></span>
+                </div>
+                <canvas id="canvas"></canvas>
+            </section>
+
+            <section class="sheet steps">
+                <div class="algTabs" id="algTabs"></div>
+                <div class="pick" id="pickBox">
+                    <label>Отрезок <select id="segSelect"></select></label>
+                    <span class="pickStatus" id="pickStatus"></span>
+                </div>
+                <ul class="info" id="algInfo"></ul>
+                <div class="player">
+                    <div class="btnGroup">
+                        <button id="firstBtn" title="В начало">⏮</button>
+                        <button id="prevBtn" title="Шаг назад">◀</button>
+                        <button id="nextBtn" title="Шаг вперёд">▶</button>
+                        <button id="lastBtn" title="В конец">⏭</button>
+                    </div>
+                    <button id="playBtn" class="primary" title="Проиграть">▶ Проиграть</button>
+                    <label class="speed">скорость <input type="range" id="speed" min="1" max="20" value="3"></label>
+                    <span class="stepInfo" id="stepInfo"></span>
+                </div>
+                <div class="tableWrap"><table id="stepsTable"></table></div>
+            </section>
+
+            <section class="sheet steps">
+                <div class="tableWrap"><table id="resTable"></table></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="benchLayout hidden" id="benchLayout">
+        <section class="sheet">
+            <p class="lead">Окно 100 × 100, по 20 000 отрезков в каждом наборе (генератор с фиксированным зерном). Время измеряется на версиях без
+                протокола шагов (≥ 150 мс на алгоритм); операции подсчитываются по подробным версиям на первых 1000 отрезках.</p>
+            <div class="row">
+                <button class="primary" id="benchBtn">Запустить замер</button>
+                <span class="hint" id="benchStatus"></span>
+            </div>
+            <div class="tableWrap bench"><table id="benchTable"></table></div>
+            <canvas id="benchChart"></canvas>
+        </section>
+    </div>
+
+    <footer class="foot">Компьютерная графика · 2026</footer>
+
+    <script src="js/algorithms.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/bench.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

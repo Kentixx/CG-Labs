@@ -1,0 +1,580 @@
+:root {
+    --paper: #f4f2ec;
+    --sheet: #fffefa;
+    --ink: #1f1e1b;
+    --muted: #6d695f;
+    --line: #d6d1c4;
+    --line-strong: #a9a395;
+    --accent: #1f4e9c;
+    --mark: #fff1b8;
+    --win: #1f4e9c;
+    --orig: #e07a1f;
+    --vis: #2a9d4b;
+    --ghost: #8a8578;
+    --hl: #d62828;
+
+    --canvas: #ffffff;
+    --grid: #e6e2d8;
+    --grid-dot: #b8b2a3;
+    --axis: #2b2a27;
+    --label: #4d4a42;
+    --ideal: #1f1e1b;
+    --highlight: #d62828;
+    --hover: #1f4e9c;
+
+    --sans: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace;
+    --serif: "IBM Plex Serif", Georgia, serif;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 var(--sans)
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--sheet);
+    padding: 5px 12px;
+    transition: background-color .1s
+}
+
+button:hover {
+    background: #efece3
+}
+
+button:active {
+    background: #e4e0d4
+}
+
+button.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    font-weight: 500
+}
+
+button.primary:hover {
+    background: #3a3833
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
+.hidden {
+    display: none !important
+}
+
+/* ---------- шапка ---------- */
+
+.masthead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 18px 28px 0;
+    border-bottom: 2px solid var(--ink);
+    background: var(--sheet)
+}
+
+h1 {
+    margin: 0 0 12px;
+    font: 600 24px/1.2 var(--serif);
+    display: flex;
+    align-items: baseline;
+    gap: 12px
+}
+
+.labno {
+    font: 500 13px var(--mono);
+    border: 1px solid var(--ink);
+    padding: 1px 6px;
+    position: relative;
+    top: -3px
+}
+
+.tabs {
+    display: flex;
+    gap: 2px
+}
+
+.tab {
+    border: none;
+    border-radius: 0;
+    background: none;
+    padding: 8px 14px 10px;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px
+}
+
+.tab:hover {
+    background: none;
+    color: var(--ink)
+}
+
+.tab.active {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--accent)
+}
+
+/* ---------- раскладка ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 28px;
+    max-width: 1560px;
+    margin: 0 auto;
+    align-items: start
+}
+
+.side {
+    font-size: 14px
+}
+
+fieldset {
+    border: 1px solid var(--line);
+    background: var(--sheet);
+    margin: 0 0 14px;
+    padding: 10px 14px 14px
+}
+
+legend {
+    padding: 0 6px;
+    margin-left: -6px;
+    font-weight: 600
+}
+
+.coords {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    margin-bottom: 14px
+}
+
+.coords label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono)
+}
+
+.coords input {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 4px 6px;
+    font-family: var(--mono)
+}
+
+.coords input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px
+}
+
+.algs {
+    display: grid;
+    gap: 4px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px
+}
+
+.alg,
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer
+}
+
+.check {
+    margin: 12px 0 2px;
+    color: var(--muted)
+}
+
+input[type=checkbox],
+input[type=range] {
+    accent-color: var(--accent)
+}
+
+.swatch {
+    display: inline-block;
+    width: 14px;
+    height: 10px;
+    flex: none;
+    border: 1px solid rgba(0, 0, 0, .25)
+}
+
+.row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0 0
+}
+
+.main {
+    display: grid;
+    gap: 20px;
+    min-width: 0
+}
+
+.sheet {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 0 var(--line)
+}
+
+/* ---------- холст ---------- */
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line)
+}
+
+.btnGroup {
+    display: inline-flex
+}
+
+.btnGroup button {
+    border-radius: 0;
+    min-width: 34px
+}
+
+.btnGroup button+button {
+    margin-left: -1px
+}
+
+.btnGroup button:first-child {
+    border-radius: 3px 0 0 3px
+}
+
+.btnGroup button:last-child {
+    border-radius: 0 3px 3px 0
+}
+
+.spacer {
+    flex: 1
+}
+
+.scaleInfo,
+.cursorInfo,
+.stepInfo {
+    color: var(--muted);
+    font: 12.5px var(--mono)
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 560px;
+    cursor: crosshair;
+    touch-action: none
+}
+
+#canvas.panning {
+    cursor: grabbing
+}
+
+/* ---------- таблица шагов ---------- */
+
+.steps {
+    padding: 0 14px 14px
+}
+
+.algTabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    margin: 0 -14px 12px;
+    padding: 0 8px
+}
+
+.algTab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    border-radius: 0;
+    background: none;
+    padding: 10px 12px 8px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    color: var(--muted)
+}
+
+.algTab:hover {
+    background: none;
+    color: var(--ink)
+}
+
+.algTab.active {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom-color: var(--ink)
+}
+
+.algTab .count {
+    font: 12px var(--mono);
+    color: var(--muted)
+}
+
+.info {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    font: 13.5px/1.65 var(--mono)
+}
+
+.info li::before {
+    content: "› ";
+    color: var(--muted)
+}
+
+.player {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px
+}
+
+.speed {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 6px
+}
+
+.tableWrap {
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    position: relative
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 13px var(--mono)
+}
+
+th,
+td {
+    padding: 4px 10px;
+    border-bottom: 1px solid #ece8de;
+    text-align: center;
+    white-space: nowrap
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: #efece3;
+    font: 600 12.5px var(--sans);
+    border-bottom: 1px solid var(--line-strong);
+    z-index: 1
+}
+
+#stepsTable tbody tr {
+    cursor: pointer
+}
+
+#stepsTable tbody tr:hover {
+    background: #f6f3ea
+}
+
+#stepsTable tr.noPixel td {
+    color: var(--muted)
+}
+
+#stepsTable tr.current {
+    background: var(--mark) !important;
+    box-shadow: inset 3px 0 0 var(--highlight)
+}
+
+/* ---------- замер времени ---------- */
+
+.benchLayout {
+    padding: 20px 28px;
+    max-width: 1160px
+}
+
+.benchLayout .sheet {
+    padding: 16px 18px
+}
+
+.lead {
+    margin: 0 0 14px;
+    max-width: 75ch;
+    color: #4a463b
+}
+
+.tableWrap.bench {
+    margin: 14px 0;
+    max-height: none
+}
+
+#benchTable thead tr:nth-child(2) th {
+    top: 27px
+}
+
+#benchTable td.name {
+    text-align: left;
+    font-family: var(--sans);
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+#benchChart {
+    width: 100%;
+    height: 300px;
+    display: block
+}
+
+.foot {
+    padding: 8px 28px 24px;
+    color: var(--muted);
+    font-size: 12px
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 16px
+    }
+
+    .masthead,
+    .benchLayout {
+        padding-left: 16px;
+        padding-right: 16px
+    }
+
+    #canvas {
+        height: 420px
+    }
+}
+
+/* ---------- лабораторная 4 ---------- */
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    font: 13px/1.5 var(--mono);
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 6px 8px
+}
+
+textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px
+}
+
+.hint.bad {
+    color: var(--highlight)
+}
+
+button.toggle.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff
+}
+
+.legend {
+    display: inline-flex;
+    gap: 12px;
+    margin-left: 6px;
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px
+}
+
+.sw {
+    display: inline-block;
+    width: 14px;
+    height: 4px
+}
+
+.pick {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 14px
+}
+
+.pick select {
+    font: 13px var(--mono);
+    padding: 3px 6px;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    max-width: 360px
+}
+
+.pickStatus {
+    color: var(--muted)
+}
+
+td.l {
+    text-align: left
+}
+
+#resTable tbody tr {
+    cursor: pointer
+}
+
+#resTable tbody tr:hover {
+    background: #f6f3ea
+}
+
+#resTable tr.current {
+    background: var(--mark) !important
+}
+
+#benchTable td.l {
+    text-align: left;
+    white-space: normal
+}
