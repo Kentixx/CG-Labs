@@ -4,7 +4,7 @@ class GridView {
     constructor(canvas) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
-        this.scale = 24;        // пикселей экрана на единицу
+        this.scale = 24;        // количество пикселей экрана на единицу
         this.ox = 0;
         this.oy = 0;
         this.minScale = 0.05;

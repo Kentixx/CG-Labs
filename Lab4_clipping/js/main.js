@@ -28,7 +28,7 @@ const state = {
 const grid = new GridView($('canvas'));
 const SEG_KEYS = Object.keys(SEG_ALGS);
 
-// ---------- ввод / вывод данных ----------
+// Ввод/вывод данных
 
 const numRe = /[-+−]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi;
 const parseNums = text => (text.replace(/,/g, '.').match(numRe) || []).map(s => Number(s.replace('−', '-')));
@@ -73,7 +73,7 @@ function setStatus(text, bad = false) {
     el.classList.toggle('bad', bad);
 }
 
-// ---------- построение ----------
+// Построение
 
 const cur = () => state.mode === 'seg' ? (state.results[state.alg] || [])[state.sel] : state.polyRes;
 
@@ -110,7 +110,7 @@ function fitView() {
     grid.fit(x0, y0, x1, y1);
 }
 
-// ---------- рисование сцены ----------
+// Рисование сцены
 
 function paintScene(ctx, view, c) {
     const S = (x, y) => view.toScreen(x, y);
@@ -220,7 +220,7 @@ function paintScene(ctx, view, c) {
 
 grid.onPaint = paintScene;
 
-// ---------- таблицы и панель шагов ----------
+// Таблицы и панель шагов
 
 function algList() {
     return state.mode === 'seg'
@@ -336,7 +336,7 @@ function updateStepUI() {
     ['firstBtn', 'prevBtn', 'nextBtn', 'lastBtn', 'playBtn'].forEach(id => { $(id).disabled = !n; });
 }
 
-// ---------- анимация ----------
+// -Анимация
 
 function goTo(i) {
     const res = cur();
@@ -381,7 +381,7 @@ $('segSelect').onchange = e => {
     renderPick(); renderTable(); renderResults(); update();
 };
 
-// ---------- панель ----------
+// Панель
 
 function updateDrawBtn() {
     const b = $('drawBtn');
@@ -449,7 +449,7 @@ $('fileInput').onchange = async e => {
     if (w.length < 4) setStatus('В файле нет строки окна — оставлено прежнее окно.');
 };
 
-// ---------- масштаб и мышь ----------
+// Масштаб и мышь
 
 function updateScaleInfo() {
     const s = grid.scale;
@@ -583,7 +583,7 @@ window.addEventListener('keydown', e => {
     else if (e.key === 'Escape') { state.pending = null; state.draw = false; updateDrawBtn(); grid.draw(); }
 });
 
-// ---------- сравнение ----------
+// Сравнение
 
 function renderBench(results) {
     const f = v => (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2));
@@ -659,7 +659,6 @@ $('benchBtn').onclick = async () => {
     $('benchBtn').disabled = false;
 };
 
-// ---------- старт ----------
 
 state.segs = EXAMPLE_SEGS.map(s => s.slice());
 state.poly = EXAMPLE_POLY.map(p => p.slice());
